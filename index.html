@@ -1,0 +1,3164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGW — Sistem Informasi Guru Wali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. VARIABEL TEMA & SKALA UKURAN PROPORSIONAL (DESKTOP 13PX / MOBILE 12PX)
+       ========================================================================== */
+    :root {
+      --primary-950: #071329;
+      --primary-900: #0f244c;
+      --primary-800: #173673;
+      --primary-700: #1d4ed8;
+      --primary-600: #2563eb;
+      --primary-500: #3b82f6;
+      --accent-cyan: #06b6d4;
+      --accent-gold: #f59e0b;
+      --bg-app: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --success: #059669;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.1);
+      --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.28);
+    }
+
+    html {
+      font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      html {
+        font-size: 12px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.42;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       2. KOMPONEN TOMBOL, BADGE & INPUT KONTRAS TINGGI
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-700));
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-success {
+      background-color: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      background-color: #047857;
+    }
+
+    .btn-danger {
+      background-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      background-color: #b91c1c;
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      background-color: #f8fafc;
+      border-color: var(--primary-600);
+      color: var(--primary-700);
+    }
+
+    .btn-xs {
+      padding: 3px 7px;
+      font-size: 0.72rem;
+      border-radius: 5px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-purple { background: #f3e8ff; color: #6b21a8; }
+    .badge-cyan { background: #cffafe; color: #155e75; }
+    .badge-slate { background: #e2e8f0; color: #334155; }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .status-dot.online { background: #10b981; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25); }
+    .status-dot.local { background: #f59e0b; }
+
+    /* ==========================================================================
+       3. HALAMAN AWAL (LANDING PAGE - MINIMALIS & RESPONSIF)
+       ========================================================================== */
+    .landing-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: radial-gradient(circle at top right, #1d4ed8 0%, #0f244c 48%, #071329 100%);
+      color: #ffffff;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .landing-screen::before {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.22), transparent 70%);
+      top: -70px;
+      left: -70px;
+      pointer-events: none;
+    }
+
+    .landing-card {
+      position: relative;
+      z-index: 2;
+      max-width: 335px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 1.5rem 1.25rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      animation: fadeUp 0.35s ease;
+    }
+
+    .landing-logo-wrap {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .landing-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, #ffffff, #67e8f9, #fcd34d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .landing-subtitle {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      margin-bottom: 20px;
+    }
+
+    .landing-btn {
+      width: 100%;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(6, 182, 212, 0.32);
+    }
+
+    .landing-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(6, 182, 212, 0.45);
+    }
+
+    /* ==========================================================================
+       4. HALAMAN LOGIN (BERSIH + STATUS & PENGATURAN DATABASE CLOUD)
+       ========================================================================== */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: linear-gradient(135deg, #071329 0%, #173673 100%);
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 345px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      padding: 1.4rem 1.25rem;
+      box-shadow: var(--shadow-lg);
+      animation: fadeUp 0.3s ease;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .login-logo-box {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-900);
+    }
+
+    .login-header p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      height: 35px;
+      padding: 6px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      color: #0f172a;
+      background-color: #ffffff;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-600);
+      box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.16);
+    }
+
+    textarea.form-control {
+      height: auto;
+      min-height: 62px;
+      resize: vertical;
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #475569;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .login-error {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      border: 1px solid #fecaca;
+    }
+
+    .login-cloud-bar {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .login-footer-back {
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .login-footer-back button {
+      background: none;
+      border: none;
+      color: var(--primary-700);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       5. LAYOUT APLIKASI UTAMA (SIDEBAR KIRI BIRU TULISAN PUTIH 0.78REM)
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 220px;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #1e3a8a 0%, #1d4ed8 48%, #2563eb 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0.65rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 40;
+      box-shadow: 2px 0 12px rgba(15, 23, 42, 0.14);
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 5px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 8px;
+    }
+
+    .sidebar-logo-slot {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sidebar-brand-text h1 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .sidebar-brand-text span {
+      display: block;
+      font-size: 0.64rem;
+      color: #dbeafe;
+      font-weight: 500;
+      margin-top: 1px;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 7px;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      line-height: 1.25;
+    }
+
+    .nav-item:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, #1e40af, #0284c7);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.45);
+      border-left: 3.5px solid #fbbf24;
+      box-shadow: 0 2px 8px rgba(7, 19, 41, 0.25);
+    }
+
+    .nav-icon {
+      font-size: 0.85rem;
+      width: 15px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sidebar-user-card {
+      background: rgba(7, 19, 41, 0.28);
+      padding: 6px 8px;
+      border-radius: 7px;
+      margin-bottom: 2px;
+    }
+
+    .sidebar-user-card .u-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-user-card .u-role {
+      font-size: 0.65rem;
+      color: #bae6fd;
+      font-weight: 600;
+    }
+
+    /* Area Konten Utama */
+    .main-wrapper {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-soft);
+      min-height: 44px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--primary-700);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .topbar-title h2 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary-900);
+      line-height: 1.2;
+    }
+
+    .topbar-title p {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .content-area {
+      padding: 0.85rem;
+      flex: 1;
+    }
+
+    /* Banner Sambutan Dasbor */
+    .welcome-banner {
+      background: linear-gradient(120deg, #0f244c 0%, #1d4ed8 65%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 11px 14px;
+      margin-bottom: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .welcome-banner h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .welcome-banner p {
+      font-size: 0.74rem;
+      color: #e0f2fe;
+    }
+
+    /* Kartu Statistik Compact */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 9px;
+      margin-bottom: 11px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-info span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .stat-info strong {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-900);
+    }
+
+    .stat-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* Panel / Card Konten */
+    .card-panel {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      padding: 11px 13px;
+      margin-bottom: 11px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .card-header h4 {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary-900);
+    }
+
+    /* Tabel Compact agar Semua Kolom & Tombol Hapus Muat dalam 1 Layar */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+    }
+
+    thead th {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.42rem 0.5rem;
+      border-bottom: 1.5px solid var(--border-soft);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 0.4rem 0.5rem;
+      border-bottom: 1px solid var(--border-soft);
+      color: #0f172a;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .action-cell {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    /* Portal Komunikasi & Info Wali */
+    .chat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 270px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 10px;
+    }
+
+    .chat-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+    }
+
+    .chat-item.from-guru {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+
+    .chat-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--primary-800);
+      margin-bottom: 2px;
+    }
+
+    .chat-body {
+      font-size: 0.78rem;
+      color: #0f172a;
+    }
+
+    /* ==========================================================================
+       6. MODAL POPUP TENGAH LAYAR (Z-INDEX 9999 & KONTRAS TINGGI)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 9999;
+    }
+
+    .modal-dialog {
+      background: #ffffff;
+      color: #0f172a;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 13px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.38);
+      border: 1px solid #cbd5e1;
+      overflow: hidden;
+      animation: fadeUp 0.2s ease;
+    }
+
+    .modal-header {
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      color: #334155;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 12px 14px;
+      background: #ffffff;
+      color: #0f172a;
+      max-height: 76vh;
+      overflow-y: auto;
+    }
+
+    .modal-body .form-group {
+      margin-bottom: 0.65rem;
+    }
+
+    .modal-body .form-control {
+      height: 33px;
+      padding: 0.4rem 0.65rem;
+      font-size: 0.78rem;
+      color: #0f172a;
+      background: #ffffff;
+    }
+
+    .modal-footer {
+      padding: 9px 14px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cloud-status-box {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      font-size: 0.74rem;
+      color: #0f172a;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       7. HALAMAN PENUTUP (CLOSING PAGE)
+       ========================================================================== */
+    .closing-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: linear-gradient(135deg, #071329 0%, #173673 100%);
+      color: #ffffff;
+    }
+
+    .closing-card {
+      max-width: 400px;
+      width: 100%;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .closing-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .closing-stat-box {
+      background: #f1f5f9;
+      padding: 8px 6px;
+      border-radius: 9px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .closing-stat-box strong {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-800);
+    }
+
+    .closing-stat-box span {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Toast Notifikasi */
+    .toast-container {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      border-left: 3.5px solid var(--accent-cyan);
+      animation: fadeUp 0.2s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       8. RESPONSIF MOBILE & TABLET
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .landing-card,
+      .login-box,
+      .closing-card {
+        padding: 1.15rem 1rem;
+      }
+      .landing-logo-wrap {
+        width: 62px;
+        height: 62px;
+        margin-bottom: 10px;
+      }
+      .login-logo-box {
+        width: 50px;
+        height: 50px;
+      }
+      .content-area {
+        padding: 0.6rem;
+      }
+      .modal-dialog {
+        max-width: 93vw;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 7px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.5);
+        z-index: 35;
+      }
+    }
+
+    /* ==========================================================================
+       9. KHUSUS CETAK LAPORAN PDF (EKSKLUSIF ADMINISTRATOR)
+       ========================================================================== */
+    #printReportArea {
+      display: none;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printReportArea, #printReportArea * {
+        visibility: visible;
+      }
+      #printReportArea {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff;
+        color: #000000;
+        padding: 15px;
+      }
+      .print-kop {
+        text-align: center;
+        border-bottom: 3px double #000000;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+      .print-kop h1 {
+        font-size: 15pt;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        margin-bottom: 2px;
+      }
+      .print-kop p {
+        font-size: 10pt;
+        color: #333333;
+      }
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9pt;
+      }
+      .print-table th, .print-table td {
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        text-align: left;
+      }
+      .print-table th {
+        background: #e2e8f0 !important;
+        -webkit-print-color-adjust: exact;
+      }
+      .print-sign-box {
+        margin-top: 28px;
+        display: flex;
+        justify-content: flex-end;
+      }
+      .print-sign-inner {
+        width: 230px;
+        text-align: center;
+        font-size: 9.5pt;
+      }
+      .print-sign-space {
+        height: 55px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. HALAMAN AWAL (LANDING PAGE)
+       ======================================================================== -->
+  <section id="landingPage" class="landing-screen">
+    <div class="landing-card">
+      <div class="landing-logo-wrap" id="landingLogoContainer"></div>
+      <h1 class="landing-title">SIGW</h1>
+      <p class="landing-subtitle">Sistem Informasi Guru Wali</p>
+      <button type="button" class="btn landing-btn" onclick="goToLogin()">
+        Masuk Aplikasi &rarr;
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       2. HALAMAN LOGIN (BERSIH + PENGATURAN DATABASE CLOUD)
+       ======================================================================== -->
+  <section id="loginPage" class="login-screen hidden">
+    <div class="login-box">
+      <div class="login-header">
+        <div class="login-logo-box" id="loginLogoContainer"></div>
+        <h2>SIGW</h2>
+        <p>Sistem Informasi Guru Wali</p>
+      </div>
+
+      <div id="loginErrorBox" class="login-error hidden"></div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label" for="loginUsername">Username / NIP / NISN (@namasiswa)</label>
+          <input
+            type="text"
+            id="loginUsername"
+            class="form-control"
+            placeholder="Masukkan Username, NIP, atau @namasiswa"
+            required
+            autocomplete="username"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Kata Sandi</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="loginPassword"
+              class="form-control"
+              placeholder="Masukkan kata sandi"
+              required
+              autocomplete="current-password"
+            />
+            <button type="button" class="toggle-pass" onclick="togglePasswordVisibility('loginPassword', this)">
+              Lihat
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; height: 36px; margin-top: 4px; font-size: 0.84rem;">
+          Masuk ke Sistem
+        </button>
+      </form>
+
+      <!-- Bar Pengaturan Database Cloud langsung di Halaman Login -->
+      <div class="login-cloud-bar">
+        <span id="loginCloudBadge" class="badge badge-amber">
+          <span class="status-dot local"></span> Lokal
+        </span>
+        <button type="button" class="btn btn-outline btn-xs" onclick="openCloudDbModal()">
+          &#9729; Pengaturan Database Cloud
+        </button>
+      </div>
+
+      <div class="login-footer-back">
+        <button type="button" onclick="backToLanding()">&larr; Kembali ke Halaman Awal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. APLIKASI UTAMA (ADMINISTRATOR / GURU WALI / SISWA)
+       ======================================================================== -->
+  <div id="mainApp" class="app-shell hidden">
+    <div id="sidebarOverlay" class="sidebar-overlay hidden" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- SIDEBAR VERTIKAL KIRI (TULISAN PUTIH DI ATAS LATAR BIRU) -->
+    <aside id="sidebar" class="sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <div class="sidebar-logo-slot" id="sidebarLogoContainer"></div>
+          <div class="sidebar-brand-text">
+            <h1>SIGW</h1>
+            <span>Sistem Informasi Guru Wali</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebarNavMenu">
+          <button type="button" class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
+            <span class="nav-icon">&#128202;</span>
+            <span>Dashboard &amp; Informasi Perwalian</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="jurnal" onclick="switchTab('jurnal')">
+            <span class="nav-icon">&#128221;</span>
+            <span>Jurnal Kegiatan Perwalian</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="riwayat" onclick="switchTab('riwayat')">
+            <span class="nav-icon">&#128200;</span>
+            <span>Riwayat Perkembangan Siswa</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="komunikasi" onclick="switchTab('komunikasi')">
+            <span class="nav-icon">&#128172;</span>
+            <span>Portal Komunikasi / Informasi Wali</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="rekap" onclick="switchTab('rekap')">
+            <span class="nav-icon">&#128196;</span>
+            <span>Rekapitulasi &amp; Laporan</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card">
+          <div class="u-name" id="sidebarUserName">Pengguna</div>
+          <div class="u-role" id="sidebarUserRole">Peran</div>
+        </div>
+        <button type="button" class="nav-item" onclick="openChangePasswordModal()">
+          <span class="nav-icon">&#128274;</span>
+          <span>Ganti Password</span>
+        </button>
+        <button type="button" class="nav-item" onclick="logoutToClosing()">
+          <span class="nav-icon">&#127937;</span>
+          <span>Halaman Penutup</span>
+        </button>
+        <button type="button" class="nav-item" style="background: rgba(220, 38, 38, 0.25); border-color: rgba(252, 165, 165, 0.4);" onclick="logoutToLogin()">
+          <span class="nav-icon">&#128682;</span>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- AREA KONTEN KANAN -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" onclick="toggleMobileSidebar(true)">&#9776;</button>
+          <div class="topbar-title">
+            <h2 id="topbarPageTitle">Dashboard &amp; Informasi Perwalian</h2>
+            <p id="topbarSubtitle">Sistem Informasi Guru Wali</p>
+          </div>
+        </div>
+        <div class="topbar-actions" id="topbarRoleBadgeArea"></div>
+      </header>
+
+      <main class="content-area">
+        <!-- BANNER SAMBUTAN DASBOR -->
+        <div class="welcome-banner">
+          <div>
+            <h3 id="welcomeHeading">Selamat Datang di SIGW</h3>
+            <p id="welcomeSubheading">Pendampingan &amp; Pemantauan Perkembangan Siswa Terpadu</p>
+          </div>
+          <div id="welcomeActionSlot"></div>
+        </div>
+
+        <!-- TAB 1: DASHBOARD & INFORMASI PERWALIAN -->
+        <section id="tab-dashboard" class="tab-section">
+          <div class="stats-grid" id="dashboardStatsGrid"></div>
+
+          <!-- Khusus Administrator -->
+          <div id="adminDashboardContent" class="hidden">
+            <!-- Panel Database Cloud & Identitas Visual -->
+            <div class="card-panel">
+              <div class="card-header">
+                <h4>Koneksi Database Cloud &amp; Identitas Visual</h4>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+                  <span id="adminCloudStatusPill" class="badge badge-amber">
+                    <span class="status-dot local"></span> Lokal
+                  </span>
+                  <button type="button" class="btn btn-primary btn-xs" onclick="openCloudDbModal()">
+                    &#9729; Pengaturan Database Cloud
+                  </button>
+                  <button type="button" class="btn btn-gold btn-xs" onclick="saveAndSyncNow()">
+                    &#8635; Simpan &amp; Sync Sekarang
+                  </button>
+                  <label class="btn btn-outline btn-xs" style="cursor: pointer;">
+                    &#128247; Unggah Logo
+                    <input type="file" id="logoUploadInput" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
+                  </label>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="resetDefaultLogo()">
+                    Logo Default
+                  </button>
+                </div>
+              </div>
+              <p id="adminCloudHintText" style="font-size: 0.74rem; color: var(--text-muted);">
+                Hubungkan aplikasi dengan Google Apps Script Web App agar seluruh data akun, guru wali, siswa, dan jurnal tersinkronisasi lintas perangkat secara otomatis.
+              </p>
+            </div>
+
+            <!-- Tabel 1: Data Guru Wali -->
+            <div class="card-panel">
+              <div class="card-header">
+                <h4>Data Guru Wali</h4>
+                <button type="button" class="btn btn-primary btn-xs" onclick="openUserModal('guru')">
+                  + Tambah Guru Wali
+                </button>
+              </div>
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>No</th>
+                      <th>Nama Guru Wali</th>
+                      <th>NIP / Username</th>
+                      <th>Jabatan / Mapel</th>
+                      <th>Siswa Binaan</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminGuruTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Tabel 2: Data Siswa -->
+            <div class="card-panel">
+              <div class="card-header">
+                <h4>Data Siswa Perwalian</h4>
+                <button type="button" class="btn btn-gold btn-xs" onclick="openUserModal('siswa')">
+                  + Tambah Siswa
+                </button>
+              </div>
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>No</th>
+                      <th>Nama Siswa</th>
+                      <th>Username</th>
+                      <th>NISN</th>
+                      <th>Kelas</th>
+                      <th>Guru Wali</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminSiswaTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Khusus Guru Wali -->
+          <div id="guruDashboardContent" class="hidden">
+            <div class="card-panel">
+              <div class="card-header">
+                <h4>Daftar Siswa Binaan Anda</h4>
+                <button type="button" class="btn btn-primary btn-xs" onclick="switchTab('jurnal')">
+                  + Catat Jurnal Baru
+                </button>
+              </div>
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>No</th>
+                      <th>Nama Siswa</th>
+                      <th>Username</th>
+                      <th>NISN</th>
+                      <th>Kelas</th>
+                      <th>Total Pendampingan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="guruBinaanTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Khusus Siswa -->
+          <div id="siswaDashboardContent" class="hidden">
+            <div class="card-panel">
+              <div class="card-header">
+                <h4>Informasi Guru Wali Anda</h4>
+              </div>
+              <div id="siswaWaliProfileCard" style="font-size: 0.78rem; line-height: 1.6;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: JURNAL KEGIATAN PERWALIAN -->
+        <section id="tab-jurnal" class="tab-section hidden">
+          <div id="jurnalFormCard" class="card-panel">
+            <div class="card-header">
+              <h4>Input Jurnal Kegiatan Perwalian</h4>
+            </div>
+            <form id="jurnalForm" onsubmit="handleSaveJurnal(event)">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="jurnalTanggal">Tanggal Kegiatan</label>
+                  <input type="date" id="jurnalTanggal" class="form-control" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="jurnalSiswa">Pilih Siswa Binaan</label>
+                  <select id="jurnalSiswa" class="form-control" required></select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="jurnalBidang">Bidang Pendampingan Utama (5 Bidang)</label>
+                  <select id="jurnalBidang" class="form-control" onchange="populateSubKegiatan()" required></select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="jurnalSubKegiatan">Sub-Kegiatan Perwalian (50 Kegiatan)</label>
+                  <select id="jurnalSubKegiatan" class="form-control" onchange="toggleCustomKegiatan()" required></select>
+                </div>
+              </div>
+
+              <div id="customKegiatanWrap" class="form-group hidden">
+                <label class="form-label" for="jurnalCustomText">Tulis Kegiatan Lainnya (Isi Sendiri)</label>
+                <input type="text" id="jurnalCustomText" class="form-control" placeholder="Tuliskan detail kegiatan pendampingan..." />
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="jurnalCatatan">Catatan Hasil &amp; Tindak Lanjut</label>
+                  <input type="text" id="jurnalCatatan" class="form-control" placeholder="Ringkasan hasil pendampingan atau solusi..." required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="jurnalStatus">Status Perkembangan</label>
+                  <select id="jurnalStatus" class="form-control" required>
+                    <option value="Sangat Baik">Sangat Baik</option>
+                    <option value="Baik / Terkendali">Baik / Terkendali</option>
+                    <option value="Perlu Pemantauan Lanjutan">Perlu Pemantauan Lanjutan</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                &#10004; Simpan Jurnal Kegiatan
+              </button>
+            </form>
+          </div>
+
+          <div class="card-panel">
+            <div class="card-header">
+              <h4>Daftar Jurnal Kegiatan Perwalian</h4>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Tanggal</th>
+                    <th>Siswa</th>
+                    <th>Guru Wali</th>
+                    <th>Bidang</th>
+                    <th>Sub-Kegiatan</th>
+                    <th>Catatan &amp; Tindak Lanjut</th>
+                    <th>Status</th>
+                    <th id="jurnalActionHeader">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="jurnalTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: RIWAYAT PERKEMBANGAN SISWA -->
+        <section id="tab-riwayat" class="tab-section hidden">
+          <div class="card-panel">
+            <div class="card-header">
+              <h4>Riwayat Perkembangan Siswa</h4>
+              <div style="min-width: 190px;">
+                <select id="riwayatFilterSiswa" class="form-control" onchange="renderRiwayatTab()"></select>
+              </div>
+            </div>
+            <div id="riwayatSummaryBox" style="margin-bottom: 10px;"></div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Bidang Pendampingan</th>
+                    <th>Kegiatan</th>
+                    <th>Catatan Perkembangan</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="riwayatTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: PORTAL KOMUNIKASI / INFORMASI WALI -->
+        <section id="tab-komunikasi" class="tab-section hidden">
+          <div class="card-panel">
+            <div class="card-header">
+              <h4>Portal Komunikasi &amp; Informasi Wali</h4>
+            </div>
+
+            <div class="chat-list" id="komunikasiList"></div>
+
+            <form onsubmit="handleSendPesan(event)" style="display: flex; gap: 7px; flex-wrap: wrap;">
+              <select id="komunikasiTargetSelect" class="form-control" style="max-width: 210px;"></select>
+              <input
+                type="text"
+                id="komunikasiInputText"
+                class="form-control"
+                style="flex: 1; min-width: 170px;"
+                placeholder="Tulis informasi wali, pengumuman, atau pesan konsultasi..."
+                required
+              />
+              <button type="submit" class="btn btn-primary">Kirim</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- TAB 5: REKAPITULASI & LAPORAN -->
+        <section id="tab-rekap" class="tab-section hidden">
+          <div class="card-panel">
+            <div class="card-header">
+              <h4>Rekapitulasi &amp; Laporan Perwalian</h4>
+              <!-- HAK AKSES EKSKLUSIF ADMINISTRATOR -->
+              <div id="adminExportButtons" class="hidden" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+                <select id="adminRekapGuruFilter" class="form-control" style="width: auto; min-width: 155px;" onchange="renderRekapTab()"></select>
+                <button type="button" class="btn btn-primary btn-xs" onclick="printAdminPDF()">
+                  &#128424; Cetak Laporan PDF
+                </button>
+                <button type="button" class="btn btn-success btn-xs" onclick="exportAdminExcel()">
+                  &#128229; Download Excel (.xls)
+                </button>
+                <button type="button" class="btn btn-gold btn-xs" onclick="exportBackupJSON()">
+                  &#128190; Backup JSON
+                </button>
+                <label class="btn btn-outline btn-xs" style="cursor: pointer;" title="Pulihkan data dari file JSON cadangan">
+                  &#128194; Restore JSON
+                  <input type="file" id="restoreJsonInput" accept=".json,application/json" class="hidden" onchange="importBackupJSON(event)" />
+                </label>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Tanggal</th>
+                    <th>Nama Siswa</th>
+                    <th>Kelas</th>
+                    <th>Guru Wali</th>
+                    <th>Bidang Pendampingan</th>
+                    <th>Sub-Kegiatan</th>
+                    <th>Catatan &amp; Tindak Lanjut</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="rekapTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       4. HALAMAN PENUTUP (CLOSING PAGE)
+       ======================================================================== -->
+  <section id="closingPage" class="closing-screen hidden">
+    <div class="closing-card">
+      <div class="login-logo-box" id="closingLogoContainer"></div>
+      <h2 style="font-size: 1.2rem; font-weight: 800; color: #0f172a; margin-bottom: 4px;">
+        Sesi Aplikasi Selesai
+      </h2>
+      <p style="font-size: 0.78rem; color: #475569;">
+        Terima kasih telah menggunakan <strong>SIGW — Sistem Informasi Guru Wali</strong>.
+      </p>
+
+      <div class="closing-stats">
+        <div class="closing-stat-box">
+          <strong id="closeStatGuru">0</strong>
+          <span>Guru Wali</span>
+        </div>
+        <div class="closing-stat-box">
+          <strong id="closeStatSiswa">0</strong>
+          <span>Siswa</span>
+        </div>
+        <div class="closing-stat-box">
+          <strong id="closeStatJurnal">0</strong>
+          <span>Jurnal</span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+        <button type="button" class="btn btn-primary" onclick="goToLogin()">Masuk Kembali</button>
+        <button type="button" class="btn btn-outline" onclick="backToLanding()">Halaman Awal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. MODAL POPUP TENGAH LAYAR (Z-INDEX 9999)
+       ======================================================================== -->
+
+  <!-- Modal Pengaturan Database Cloud -->
+  <div id="cloudDbModal" class="modal-backdrop hidden">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>&#9729; Pengaturan Database Cloud</h3>
+        <button type="button" class="modal-close" onclick="closeCloudDbModal()">&times;</button>
+      </div>
+      <form onsubmit="handleSaveAndSyncCloud(event)">
+        <div class="modal-body">
+          <div class="cloud-status-box">
+            <span>Status Koneksi:</span>
+            <span id="modalCloudStatusBadge" class="badge badge-amber">
+              <span class="status-dot local"></span> Lokal (Belum Terhubung)
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="cloudApiUrlInput">URL Web App Google Apps Script</label>
+            <input
+              type="url"
+              id="cloudApiUrlInput"
+              class="form-control"
+              placeholder="https://script.google.com/macros/s/.../exec"
+            />
+          </div>
+
+          <p style="font-size: 0.72rem; color: #475569; line-height: 1.45; margin-bottom: 8px;">
+            Tempelkan URL Web App dari Google Apps Script (berakhiran <strong>/exec</strong>). Data tersinkronisasi otomatis ke tab <strong>AKUN_STATE</strong>, <strong>GURU_WALI</strong>, <strong>SISWA</strong>, <strong>JURNAL_PERWALIAN</strong>, <strong>INFO_WALI</strong>, dan <strong>LOG_PERUBAHAN</strong> di Google Spreadsheet.
+          </p>
+
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-outline btn-xs" onclick="pullFromCloudWithInput()">
+              &#8595; Tarik Data dari Cloud
+            </button>
+            <button type="button" class="btn btn-danger btn-xs" onclick="resetCloudUrl()">
+              Putuskan / Reset URL
+            </button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeCloudDbModal()">Batal</button>
+          <button type="submit" class="btn btn-primary">&#8635; Simpan &amp; Sync Sekarang</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Tambah / Edit Guru Wali & Siswa -->
+  <div id="userModal" class="modal-backdrop hidden">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="userModalTitle">Tambah Pengguna</h3>
+        <button type="button" class="modal-close" onclick="closeUserModal()">&times;</button>
+      </div>
+      <form id="userForm" onsubmit="handleSaveUser(event)">
+        <div class="modal-body">
+          <input type="hidden" id="editUserRole" />
+          <input type="hidden" id="editUserId" />
+
+          <div class="form-group">
+            <label class="form-label" for="modalFullName">Nama Lengkap</label>
+            <input type="text" id="modalFullName" class="form-control" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" id="modalUsernameLabel" for="modalUsername">Username / NIP</label>
+            <input type="text" id="modalUsername" class="form-control" required />
+          </div>
+
+          <div id="modalGuruFields">
+            <div class="form-group">
+              <label class="form-label" for="modalJabatan">Jabatan / Mata Pelajaran</label>
+              <input type="text" id="modalJabatan" class="form-control" placeholder="Contoh: Guru Wali Kelas XI" />
+            </div>
+          </div>
+
+          <div id="modalSiswaFields" class="hidden">
+            <div class="form-group">
+              <label class="form-label" for="modalNisn">NISN</label>
+              <input type="text" id="modalNisn" class="form-control" placeholder="Nomor Induk Siswa Nasional" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalKelas">Kelas</label>
+              <input type="text" id="modalKelas" class="form-control" placeholder="Contoh: XI IPA 1 / XI TKJ 1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalWaliId">Guru Wali Pendamping</label>
+              <select id="modalWaliId" class="form-control"></select>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="modalPassword">Kata Sandi Akun</label>
+            <input type="text" id="modalPassword" class="form-control" value="123" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeUserModal()">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Ganti Password -->
+  <div id="passwordModal" class="modal-backdrop hidden">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>&#128274; Ganti Password Akun</h3>
+        <button type="button" class="modal-close" onclick="closeChangePasswordModal()">&times;</button>
+      </div>
+      <form onsubmit="handleUpdatePassword(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="oldPassInput">Kata Sandi Lama</label>
+            <input type="password" id="oldPassInput" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="newPassInput">Kata Sandi Baru</label>
+            <input type="password" id="newPassInput" class="form-control" minlength="4" required />
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="confirmPassInput">Konfirmasi Kata Sandi Baru</label>
+            <input type="password" id="confirmPassInput" class="form-control" minlength="4" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeChangePasswordModal()">Batal</button>
+          <button type="submit" class="btn btn-primary">Perbarui Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       6. AREA KHUSUS CETAK PDF (EKSKLUSIF ADMINISTRATOR)
+       ======================================================================== -->
+  <div id="printReportArea">
+    <div class="print-kop">
+      <h1>SISTEM INFORMASI GURU WALI (SIGW)</h1>
+      <p>Laporan Rekapitulasi Kegiatan Pendampingan &amp; Perwalian Siswa</p>
+    </div>
+    <p id="printMetaInfo" style="font-size: 9pt; margin-bottom: 10px;"></p>
+    <table class="print-table">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Tanggal</th>
+          <th>Nama Siswa</th>
+          <th>Kelas</th>
+          <th>Guru Wali</th>
+          <th>Bidang</th>
+          <th>Sub-Kegiatan</th>
+          <th>Catatan &amp; Tindak Lanjut</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="printTableBody"></tbody>
+    </table>
+    <div class="print-sign-box">
+      <div class="print-sign-inner">
+        <p id="printSignDate">Mengetahui,</p>
+        <p><strong>Administrator Sistem / Koordinator Perwalian</strong></p>
+        <div class="print-sign-space"></div>
+        <p><strong id="printSignName">Administrator SIGW</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container Notifikasi Toast -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- ========================================================================
+       7. JAVASCRIPT LOGIKA UTUH SIGW + SINKRONISASI CLOUD MULTI-TAB
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       KONFIGURASI DATABASE CLOUD (OPSIONAL: ISI LANGSUNG DI SINI ATAU LEWAT UI)
+       ======================================================================== */
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbwfUp5FThmoyRlZESupZClm5NypAvyXtZ38fYfhMY-UAKDF8PlfzPzWNssawlNH-JjN/exec";
+    const CLOUD_URL_KEY = "SIGW_CLOUD_GAS_URL_V1";
+    const STORAGE_KEY = "SIGW_APP_DATA_V5_UNIFIED";
+
+    /* ========================================================================
+       LOGO VEKTOR MODERN SIGW (PERISAI BIRU-EMAS-CYAN + MONOGRAM SIGW)
+       ======================================================================== */
+    const DEFAULT_SVG_LOGO = `
+      <svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0f244c" />
+            <stop offset="55%" stop-color="#1d4ed8" />
+            <stop offset="100%" stop-color="#06b6d4" />
+          </linearGradient>
+          <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fde68a" />
+            <stop offset="50%" stop-color="#f59e0b" />
+            <stop offset="100%" stop-color="#b45309" />
+          </linearGradient>
+        </defs>
+        <path d="M60 8 L104 26 V58 C104 86 84 105 60 114 C36 105 16 86 16 58 V26 L60 8 Z"
+              fill="url(#shieldGrad)" stroke="url(#goldRim)" stroke-width="4.5" />
+        <path d="M60 17 L95 32 V57 C95 80 79 96 60 104 C41 96 25 80 25 57 V32 L60 17 Z"
+              fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" />
+        <circle cx="60" cy="36" r="7" fill="#fcd34d" />
+        <path d="M46 50 Q60 43 74 50" stroke="#67e8f9" stroke-width="3" fill="none" stroke-linecap="round" />
+        <text x="60" y="76" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif"
+              font-weight="800" font-size="21" letter-spacing="1.5">SIGW</text>
+      </svg>
+    `;
+
+    /* ========================================================================
+       DATA 5 BIDANG UTAMA & 50 SUB-KEGIATAN PERWALIAN LENGKAP
+       ======================================================================== */
+    const BIDANG_KEGIATAN = {
+      "Pendampingan Akademik": [
+        "1. Pemantauan nilai rapor dan capaian belajar berkala",
+        "2. Identifikasi kesulitan belajar pada mata pelajaran tertentu",
+        "3. Penyusunan jadwal belajar mandiri yang efektif di rumah",
+        "4. Pendampingan persiapan ujian tengah semester dan akhir semester",
+        "5. Evaluasi ketuntasan tugas dan proyek pembelajaran",
+        "6. Bimbingan strategi mencatat dan memahami materi pelajaran",
+        "7. Koordinasi program remedial bersama guru mata pelajaran",
+        "8. Pemantauan literasi dan numerasi siswa binaan",
+        "9. Pendampingan penyusunan portofolio karya akademik",
+        "10. Motivasi peningkatan prestasi akademik dan target kelulusan"
+      ],
+      "Pengembangan Kompetensi & Keterampilan": [
+        "11. Pemetaan minat, bakat, dan potensi keahlian siswa",
+        "12. Pendampingan pemilihan kegiatan ekstrakurikuler sesuai bakat",
+        "13. Pembinaan kesiapan mengikuti lomba kompetensi / olimpiade",
+        "14. Penguatan keterampilan komunikasi dan presentasi di depan umum",
+        "15. Pendampingan literasi digital dan pemanfaatan teknologi positif",
+        "16. Bimbingan manajemen waktu dan keterampilan berorganisasi",
+        "17. Persiapan mental dan teknis menghadapi Praktik Kerja Lapangan",
+        "18. Eksplorasi rencana karier, studi lanjut, atau wirausaha",
+        "19. Pendampingan pengembangan proyek kreatif dan inovatif",
+        "20. Evaluasi perkembangan soft skills dan kerja sama tim"
+      ],
+      "Pembentukan Karakter": [
+        "21. Pembinaan kedisiplinan waktu dan ketertiban kehadiran",
+        "22. Penanaman nilai kejujuran, tanggung jawab, dan integritas",
+        "23. Pembiasaan budaya santun, hormat kepada guru, dan peduli sesama",
+        "24. Pendampingan penguatan nilai spiritual dan ibadah harian",
+        "25. Pembinaan etika pergaulan sehat dan pencegahan perundungan",
+        "26. Penguatan empati, toleransi, dan kepedulian lingkungan",
+        "27. Pembinaan pengendalian emosi dan ketahanan mental remaja",
+        "28. Evaluasi kepatuhan terhadap tata tertib dan kesepakatan kelas",
+        "29. Pendampingan kepemimpinan diri dan kemandirian mengambil keputusan",
+        "30. Apresiasi perilaku teladan dan refleksi perbaikan diri"
+      ],
+      "Peran Mediator & Penghubung": [
+        "31. Mediasi penyelesaian konflik antar siswa secara kekeluargaan",
+        "32. Penghubung komunikasi antara siswa dan guru mata pelajaran",
+        "33. Fasilitasi layanan konseling lanjutan bersama guru BK",
+        "34. Komunikasi perkembangan siswa dengan orang tua / wali murid",
+        "35. Pendampingan siswa dalam menyampaikan aspirasi secara santun",
+        "36. Kunjungan rumah (home visit) atau pertemuan khusus wali murid",
+        "37. Mediasi pemecahan kendala kehadiran dan keterlambatan siswa",
+        "38. Penghubung akses informasi beasiswa dan bantuan pendidikan",
+        "39. Koordinasi penanganan masalah kesehatan atau kondisi darurat siswa",
+        "40. Jembatan kolaborasi antara orang tua dan program pembinaan"
+      ],
+      "Koordinasi Informasi": [
+        "41. Penyampaian jadwal akademik, ujian, dan kalender kegiatan",
+        "42. Sosialisasi tata tertib, aturan kedisiplinan, dan sistem poin",
+        "43. Pemutakhiran data pribadi, kontak darurat, dan alamat siswa",
+        "44. Penyampaian informasi kegiatan pengembangan diri dan lomba",
+        "45. Koordinasi kelengkapan administrasi dan berkas akademik siswa",
+        "46. Penyampaian laporan perkembangan berkala kepada pimpinan",
+        "47. Sosialisasi program kesehatan remaja dan keselamatan berkendara",
+        "48. Informasi persiapan kelulusan, sertifikasi, dan rekrutmen",
+        "49. Validasi rekap kehadiran bulanan dan keterangan izin siswa",
+        "50. Penyampaian pengumuman penting dan tindak lanjut rapat wali"
+      ]
+    };
+
+    /* ========================================================================
+       DATA AWAL (DEFAULT DATA)
+       ======================================================================== */
+    const DEFAULT_DATA = {
+      customLogo: null,
+      users: [
+        {
+          id: "adm-1",
+          role: "admin",
+          name: "Administrator SIGW",
+          username: "admin",
+          password: "123",
+          jabatan: "Administrator Sistem"
+        },
+        {
+          id: "guru-1",
+          role: "guru",
+          name: "Drs. Ahmad Hidayat, M.Pd.",
+          username: "197805122005011004",
+          password: "123",
+          jabatan: "Guru Wali Tingkat XI"
+        },
+        {
+          id: "guru-2",
+          role: "guru",
+          name: "Siti Rahmawati, S.Pd.",
+          username: "198609182010012011",
+          password: "123",
+          jabatan: "Guru Wali Tingkat X"
+        },
+        {
+          id: "siswa-1",
+          role: "siswa",
+          name: "Muhammad Rizky Pratama",
+          username: "@rizky",
+          nisn: "0084512901",
+          kelas: "XI TKJ 1",
+          waliId: "guru-1",
+          password: "123"
+        },
+        {
+          id: "siswa-2",
+          role: "siswa",
+          name: "Nurul Aisyah Putri",
+          username: "@aisyah",
+          nisn: "0087723410",
+          kelas: "XI TKJ 1",
+          waliId: "guru-1",
+          password: "123"
+        },
+        {
+          id: "siswa-3",
+          role: "siswa",
+          name: "Andi Fajar Saputra",
+          username: "@fajar",
+          nisn: "0091128455",
+          kelas: "X RPL 2",
+          waliId: "guru-2",
+          password: "123"
+        }
+      ],
+      jurnals: [
+        {
+          id: "jrn-101",
+          tanggal: "2026-11-10",
+          siswaId: "siswa-1",
+          guruId: "guru-1",
+          bidang: "Pendampingan Akademik",
+          subKegiatan: "1. Pemantauan nilai rapor dan capaian belajar berkala",
+          catatan: "Nilai praktikum jaringan meningkat signifikan, diarahkan mempertahankan konsistensi.",
+          status: "Sangat Baik"
+        },
+        {
+          id: "jrn-102",
+          tanggal: "2026-11-12",
+          siswaId: "siswa-2",
+          guruId: "guru-1",
+          bidang: "Pengembangan Kompetensi & Keterampilan",
+          subKegiatan: "13. Pembinaan kesiapan mengikuti lomba kompetensi / olimpiade",
+          catatan: "Persiapan seleksi lomba desain jaringan tingkat provinsi berjalan lancar.",
+          status: "Baik / Terkendali"
+        },
+        {
+          id: "jrn-103",
+          tanggal: "2026-11-13",
+          siswaId: "siswa-3",
+          guruId: "guru-2",
+          bidang: "Pembentukan Karakter",
+          subKegiatan: "21. Pembinaan kedisiplinan waktu dan ketertiban kehadiran",
+          catatan: "Komitmen hadir lebih awal ke kelas dan aktif dalam kegiatan piket.",
+          status: "Baik / Terkendali"
+        }
+      ],
+      pesan: [
+        {
+          id: "msg-1",
+          senderName: "Drs. Ahmad Hidayat, M.Pd.",
+          senderRole: "guru",
+          targetLabel: "Semua Siswa Binaan",
+          waktu: "12 Nov 2026, 09:15",
+          isi: "Selamat pagi siswa binaan, silakan lengkapi portofolio belajar minggu ini sebelum evaluasi bulanan."
+        },
+        {
+          id: "msg-2",
+          senderName: "Muhammad Rizky Pratama",
+          senderRole: "siswa",
+          targetLabel: "Drs. Ahmad Hidayat, M.Pd.",
+          waktu: "12 Nov 2026, 13:40",
+          isi: "Baik Pak, terima kasih atas arahannya. Berkas portofolio saya sudah siap diperiksa besok."
+        }
+      ],
+      waliInfos: []
+    };
+
+    let appData = loadAppData();
+    let currentUser = null;
+    let activeTab = "dashboard";
+
+    /* ========================================================================
+       FUNGSI UTILITAS PENYIMPANAN & SINKRONISASI CLOUD MULTI-TAB
+       ======================================================================== */
+    function loadAppData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return { ...DEFAULT_DATA, ...JSON.parse(raw) };
+      } catch (e) {
+        console.error(e);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DATA));
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveAppData(shouldSyncCloud = true) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      if (shouldSyncCloud && getCloudApiUrl()) {
+        syncToCloud(false);
+      }
+    }
+
+    function getCloudApiUrl() {
+      return (localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_GAS_URL || "").trim();
+    }
+
+    function updateCloudStatusIndicators() {
+      const url = getCloudApiUrl();
+      const connected = Boolean(url);
+      const badgeHTML = connected
+        ? `<span class="status-dot online"></span> Cloud Terhubung`
+        : `<span class="status-dot local"></span> Lokal`;
+      const badgeClass = connected ? "badge badge-green" : "badge badge-amber";
+
+      const loginBadge = document.getElementById("loginCloudBadge");
+      if (loginBadge) {
+        loginBadge.className = badgeClass;
+        loginBadge.innerHTML = badgeHTML;
+      }
+
+      const adminPill = document.getElementById("adminCloudStatusPill");
+      if (adminPill) {
+        adminPill.className = badgeClass;
+        adminPill.innerHTML = badgeHTML;
+      }
+
+      const modalBadge = document.getElementById("modalCloudStatusBadge");
+      if (modalBadge) {
+        modalBadge.className = badgeClass;
+        modalBadge.innerHTML = connected
+          ? `<span class="status-dot online"></span> Cloud Terhubung`
+          : `<span class="status-dot local"></span> Lokal (Belum Terhubung)`;
+      }
+
+      const hintText = document.getElementById("adminCloudHintText");
+      if (hintText) {
+        hintText.textContent = connected
+          ? `Terhubung ke Google Spreadsheet (${url.slice(0, 48)}...). Setiap perubahan data otomatis tersinkronisasi lintas perangkat.`
+          : "Mode penyimpanan lokal aktif. Klik 'Pengaturan Database Cloud' untuk menempelkan URL Web App Google Apps Script agar data tersimpan lintas perangkat.";
+      }
+    }
+
+    function openCloudDbModal() {
+      toggleMobileSidebar(false);
+      document.getElementById("cloudApiUrlInput").value = getCloudApiUrl();
+      updateCloudStatusIndicators();
+      document.getElementById("cloudDbModal").classList.remove("hidden");
+    }
+
+    function closeCloudDbModal() {
+      document.getElementById("cloudDbModal").classList.add("hidden");
+    }
+
+    function resetCloudUrl() {
+      localStorage.removeItem(CLOUD_URL_KEY);
+      document.getElementById("cloudApiUrlInput").value = "";
+      updateCloudStatusIndicators();
+      showToast("Koneksi Database Cloud diputuskan (kembali ke mode lokal).");
+    }
+
+    async function pullFromCloudWithInput() {
+      const inputUrl = document.getElementById("cloudApiUrlInput").value.trim();
+      if (!inputUrl) {
+        showToast("Masukkan URL Web App Google Apps Script terlebih dahulu.");
+        return;
+      }
+      localStorage.setItem(CLOUD_URL_KEY, inputUrl);
+      updateCloudStatusIndicators();
+      await loadFromCloud(true);
+    }
+
+    async function handleSaveAndSyncCloud(event) {
+      event.preventDefault();
+      const urlVal = document.getElementById("cloudApiUrlInput").value.trim();
+      if (!urlVal) {
+        showToast("Tempelkan URL Web App Google Apps Script terlebih dahulu.");
+        return;
+      }
+      localStorage.setItem(CLOUD_URL_KEY, urlVal);
+      updateCloudStatusIndicators();
+      closeCloudDbModal();
+      await syncToCloud(true);
+    }
+
+    async function saveAndSyncNow() {
+      const url = getCloudApiUrl();
+      if (!url) {
+        openCloudDbModal();
+        showToast("Atur URL Database Cloud terlebih dahulu.");
+        return;
+      }
+      saveAppData(false);
+      await syncToCloud(true);
+    }
+
+    function buildMultiTabPayload() {
+      const teachers = appData.users
+        .filter(u => u.role === "guru")
+        .map(g => ({
+          id: g.id,
+          name: g.name,
+          username: g.username,
+          role: "Guru Wali",
+          subject: g.jabatan || "",
+          focus: "Akademik",
+          status: "Aktif"
+        }));
+
+      const students = appData.users
+        .filter(u => u.role === "siswa")
+        .map(s => {
+          const wali = appData.users.find(u => u.id === s.waliId);
+          return {
+            id: s.id,
+            name: s.name,
+            nisn: s.nisn || "",
+            username: s.username,
+            className: s.kelas || "",
+            major: s.kelas || "",
+            advisor: wali ? wali.name : "",
+            status: "Aktif"
+          };
+        });
+
+      const journals = appData.jurnals.map(j => {
+        const guru = appData.users.find(u => u.id === j.guruId);
+        const siswa = appData.users.find(u => u.id === j.siswaId);
+        return {
+          id: j.id,
+          date: j.tanggal,
+          teacher: guru ? guru.name : "",
+          student: siswa ? siswa.name : "",
+          category: j.bidang,
+          customCategory: "",
+          description: `${j.subKegiatan} — ${j.catatan}`,
+          followUp: j.status
+        };
+      });
+
+      const waliInfos = appData.pesan.map(p => ({
+        id: p.id,
+        date: p.waktu,
+        title: `Pesan ke ${p.targetLabel}`,
+        category: p.senderRole === "guru" ? "Guru Wali" : p.senderRole === "admin" ? "Administrator" : "Siswa",
+        content: p.isi,
+        author: p.senderName
+      }));
+
+      return {
+        ...appData,
+        teachers,
+        students,
+        journals,
+        announcements: appData.pesan || [],
+        waliInfos
+      };
+    }
+
+    function mergeCloudStateIntoApp(cloudState) {
+      if (!cloudState) return false;
+      const merged = {
+        ...DEFAULT_DATA,
+        ...cloudState
+      };
+
+      if (Array.isArray(cloudState.users) && cloudState.users.length > 0) {
+        merged.users = cloudState.users;
+      }
+
+      if (Array.isArray(cloudState.jurnals)) {
+        merged.jurnals = cloudState.jurnals;
+      } else if (Array.isArray(cloudState.journals)) {
+        merged.jurnals = cloudState.journals.map(j => {
+          const matchedGuru = merged.users.find(u => u.role === "guru" && u.name === j.teacher);
+          const matchedSiswa = merged.users.find(u => u.role === "siswa" && u.name === j.student);
+          return {
+            id: j.id || `jrn-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            tanggal: j.date || new Date().toISOString().slice(0, 10),
+            siswaId: matchedSiswa ? matchedSiswa.id : "",
+            guruId: matchedGuru ? matchedGuru.id : "",
+            bidang: j.category || "Pendampingan Akademik",
+            subKegiatan: j.customCategory || j.description || "",
+            catatan: j.description || "",
+            status: j.followUp || "Baik / Terkendali"
+          };
+        });
+      }
+
+      if (Array.isArray(cloudState.pesan)) {
+        merged.pesan = cloudState.pesan;
+      } else if (Array.isArray(cloudState.announcements)) {
+        merged.pesan = cloudState.announcements;
+      }
+
+      appData = merged;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      renderAllLogos();
+
+      if (currentUser) {
+        const refreshedUser = appData.users.find(u => u.id === currentUser.id);
+        if (refreshedUser) currentUser = refreshedUser;
+        switchTab(activeTab);
+      }
+      return true;
+    }
+
+    async function loadFromCloud(notify = false) {
+      const apiUrl = getCloudApiUrl();
+      if (!apiUrl) return;
+      try {
+        const res = await fetch(`${apiUrl}?t=${Date.now()}`, { method: "GET" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.ok && data.state) {
+          mergeCloudStateIntoApp(data.state);
+          if (notify) showToast("Data terbaru berhasil dimuat dari Cloud.");
+        } else if (notify) {
+          showToast("Cloud terhubung (belum ada data tersimpan di Spreadsheet).");
+        }
+      } catch (err) {
+        if (notify) showToast("Gagal menarik data dari Cloud, memakai data lokal.");
+      }
+    }
+
+    async function syncToCloud(notify = false) {
+      const apiUrl = getCloudApiUrl();
+      if (!apiUrl) return;
+      try {
+        const payload = {
+          mode: "multi-tab",
+          device: navigator.userAgent.slice(0, 60),
+          state: buildMultiTabPayload()
+        };
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.ok && notify) {
+          showToast("Tersinkronisasi ke Google Spreadsheet.");
+        }
+      } catch (err) {
+        if (notify) showToast("Sinkronisasi tertunda, data tersimpan di lokal.");
+      }
+    }
+
+    /* ========================================================================
+       NAVIGASI LAYAR & LOGO
+       ======================================================================== */
+    function showScreen(screenId) {
+      ["landingPage", "loginPage", "mainApp", "closingPage"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== screenId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goToLogin() {
+      document.getElementById("loginErrorBox").classList.add("hidden");
+      document.getElementById("loginForm").reset();
+      updateCloudStatusIndicators();
+      showScreen("loginPage");
+    }
+
+    function backToLanding() {
+      showScreen("landingPage");
+    }
+
+    function logoutToLogin() {
+      currentUser = null;
+      toggleMobileSidebar(false);
+      goToLogin();
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (inp.type === "password") {
+        inp.type = "text";
+        btn.textContent = "Sembunyi";
+      } else {
+        inp.type = "password";
+        btn.textContent = "Lihat";
+      }
+    }
+
+    function renderAllLogos() {
+      const logoMarkup = appData.customLogo
+        ? `<img src="${appData.customLogo}" alt="Logo SIGW" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" />`
+        : DEFAULT_SVG_LOGO;
+
+      ["landingLogoContainer", "loginLogoContainer", "sidebarLogoContainer", "closingLogoContainer"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = logoMarkup;
+      });
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        appData.customLogo = e.target.result;
+        saveAppData();
+        renderAllLogos();
+        showToast("Logo aplikasi berhasil diperbarui.");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetDefaultLogo() {
+      appData.customLogo = null;
+      saveAppData();
+      renderAllLogos();
+      showToast("Logo dikembalikan ke logo vektor default SIGW.");
+    }
+
+    function showToast(message) {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.remove();
+      }, 3200);
+    }
+
+    /* ========================================================================
+       AUTENTIKASI LOGIN & HALAMAN PENUTUP
+       ======================================================================== */
+    function handleLogin(event) {
+      event.preventDefault();
+      const unameInput = document.getElementById("loginUsername").value.trim().toLowerCase();
+      const passInput = document.getElementById("loginPassword").value;
+      const errBox = document.getElementById("loginErrorBox");
+
+      const found = appData.users.find(u => {
+        const matchUser = u.username.toLowerCase() === unameInput || (u.nisn && u.nisn.toLowerCase() === unameInput);
+        return matchUser && u.password === passInput;
+      });
+
+      if (!found) {
+        errBox.textContent = "Username / NIP / NISN atau kata sandi tidak sesuai.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      errBox.classList.add("hidden");
+      currentUser = found;
+      initMainApp();
+      showScreen("mainApp");
+      showToast(`Selamat datang, ${currentUser.name}`);
+    }
+
+    function logoutToClosing() {
+      const totalGuru = appData.users.filter(u => u.role === "guru").length;
+      const totalSiswa = appData.users.filter(u => u.role === "siswa").length;
+      const totalJurnal = appData.jurnals.length;
+
+      document.getElementById("closeStatGuru").textContent = totalGuru;
+      document.getElementById("closeStatSiswa").textContent = totalSiswa;
+      document.getElementById("closeStatJurnal").textContent = totalJurnal;
+
+      currentUser = null;
+      toggleMobileSidebar(false);
+      showScreen("closingPage");
+    }
+
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("sidebarOverlay");
+      if (open) {
+        sidebar.classList.add("open");
+        overlay.classList.remove("hidden");
+      } else {
+        sidebar.classList.remove("open");
+        overlay.classList.add("hidden");
+      }
+    }
+
+    /* ========================================================================
+       INISIALISASI & RENDER APLIKASI UTAMA
+       ======================================================================== */
+    function initMainApp() {
+      const roleLabels = {
+        admin: "Administrator Sistem",
+        guru: "Guru Wali",
+        siswa: "Siswa Perwalian"
+      };
+
+      document.getElementById("sidebarUserName").textContent = currentUser.name;
+      document.getElementById("sidebarUserRole").textContent = roleLabels[currentUser.role];
+
+      document.getElementById("topbarRoleBadgeArea").innerHTML = `
+        <span class="badge badge-blue">${roleLabels[currentUser.role]}</span>
+      `;
+
+      document.getElementById("welcomeHeading").textContent = `Halo, ${currentUser.name}`;
+      document.getElementById("welcomeSubheading").textContent =
+        "Sistem Informasi Guru Wali — Pendampingan Karakter, Kompetensi, & Perkembangan Akademik";
+
+      const exportArea = document.getElementById("adminExportButtons");
+      if (currentUser.role === "admin") {
+        exportArea.classList.remove("hidden");
+        exportArea.style.display = "flex";
+        const gurus = appData.users.filter(u => u.role === "guru");
+        document.getElementById("adminRekapGuruFilter").innerHTML =
+          `<option value="ALL">Semua Guru Wali</option>` +
+          gurus.map(g => `<option value="${g.id}">${g.name}</option>`).join("");
+
+        document.getElementById("welcomeActionSlot").innerHTML = `
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-xs" onclick="openCloudDbModal()">&#9729; Pengaturan Database Cloud</button>
+            <button type="button" class="btn btn-gold btn-xs" onclick="saveAndSyncNow()">&#8635; Simpan &amp; Sync Sekarang</button>
+          </div>
+        `;
+      } else {
+        exportArea.classList.add("hidden");
+        document.getElementById("welcomeActionSlot").innerHTML = `
+          <button type="button" class="btn btn-outline btn-xs" onclick="loadFromCloud(true)">&#8635; Muat Ulang Data</button>
+        `;
+      }
+
+      const bidangSel = document.getElementById("jurnalBidang");
+      bidangSel.innerHTML = Object.keys(BIDANG_KEGIATAN)
+        .map(b => `<option value="${b}">${b}</option>`)
+        .join("");
+      populateSubKegiatan();
+
+      document.getElementById("jurnalTanggal").value = new Date().toISOString().split("T")[0];
+      updateCloudStatusIndicators();
+      switchTab("dashboard");
+    }
+
+    function switchTab(tabKey) {
+      activeTab = tabKey;
+      toggleMobileSidebar(false);
+
+      document.querySelectorAll(".nav-item[data-tab]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabKey);
+      });
+
+      document.querySelectorAll(".tab-section").forEach(sec => {
+        sec.classList.add("hidden");
+      });
+
+      const targetSec = document.getElementById(`tab-${tabKey}`);
+      if (targetSec) targetSec.classList.remove("hidden");
+
+      const titles = {
+        dashboard: "Dashboard & Informasi Perwalian",
+        jurnal: "Jurnal Kegiatan Perwalian",
+        riwayat: "Riwayat Perkembangan Siswa",
+        komunikasi: "Portal Komunikasi / Informasi Wali",
+        rekap: "Rekapitulasi & Laporan"
+      };
+      document.getElementById("topbarPageTitle").textContent = titles[tabKey] || "SIGW";
+
+      if (tabKey === "dashboard") renderDashboardTab();
+      if (tabKey === "jurnal") renderJurnalTab();
+      if (tabKey === "riwayat") renderRiwayatTab();
+      if (tabKey === "komunikasi") renderKomunikasiTab();
+      if (tabKey === "rekap") renderRekapTab();
+    }
+
+    /* ========================================================================
+       TAB 1: DASHBOARD & MANAJEMEN DATA (ADMIN / GURU / SISWA)
+       ======================================================================== */
+    function renderDashboardTab() {
+      const statsGrid = document.getElementById("dashboardStatsGrid");
+      const adminDiv = document.getElementById("adminDashboardContent");
+      const guruDiv = document.getElementById("guruDashboardContent");
+      const siswaDiv = document.getElementById("siswaDashboardContent");
+
+      adminDiv.classList.add("hidden");
+      guruDiv.classList.add("hidden");
+      siswaDiv.classList.add("hidden");
+
+      const allGuru = appData.users.filter(u => u.role === "guru");
+      const allSiswa = appData.users.filter(u => u.role === "siswa");
+
+      if (currentUser.role === "admin") {
+        adminDiv.classList.remove("hidden");
+        updateCloudStatusIndicators();
+        statsGrid.innerHTML = `
+          <div class="stat-card">
+            <div class="stat-info"><span>Total Guru Wali</span><strong>${allGuru.length}</strong></div>
+            <div class="stat-icon" style="background:#dbeafe;color:#1e40af;">&#128104;&#8205;&#127979;</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info"><span>Total Siswa Perwalian</span><strong>${allSiswa.length}</strong></div>
+            <div class="stat-icon" style="background:#fef3c7;color:#92400e;">&#127891;</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info"><span>Total Jurnal Kegiatan</span><strong>${appData.jurnals.length}</strong></div>
+            <div class="stat-icon" style="background:#dcfce7;color:#166534;">&#128221;</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info"><span>Pesan &amp; Info Wali</span><strong>${appData.pesan.length}</strong></div>
+            <div class="stat-icon" style="background:#cffafe;color:#155e75;">&#128172;</div>
+          </div>
+        `;
+        renderAdminTables();
+      } else if (currentUser.role === "guru") {
+        guruDiv.classList.remove("hidden");
+        const mySiswa = allSiswa.filter(s => s.waliId === currentUser.id);
+        const myJurnal = appData.jurnals.filter(j => j.guruId === currentUser.id);
+
+        statsGrid.innerHTML = `
+          <div class="stat-card">
+            <div class="stat-info"><span>Siswa Binaan Anda</span><strong>${mySiswa.length}</strong></div>
+            <div class="stat-icon" style="background:#dbeafe;color:#1e40af;">&#127891;</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info"><span>Jurnal Pendampingan Anda</span><strong>${myJurnal.length}</strong></div>
+            <div class="stat-icon" style="background:#dcfce7;color:#166534;">&#128221;</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info"><span>Bidang Pendampingan</span><strong>5</strong></div>
+            <div class="stat-icon" style="background:#fef3c7;color:#92400e;">&#127919;</div>
+          </div>
+        `;
+
+        const tbody = document.getElementById("guruBinaanTableBody");
+        tbody.innerHTML = mySiswa.length
+          ? mySiswa.map((s, idx) => {
+              const count = appData.jurnals.filter(j => j.siswaId === s.id).length;
+              return `
+                <tr>
+                  <td>${idx + 1}</td>
+                  <td><strong>${s.name}</strong></td>
+                  <td><span class="badge badge-cyan">${s.username}</span></td>
+                  <td>${s.nisn || "-"}</td>
+                  <td>${s.kelas || "-"}</td>
+                  <td><span class="badge badge-green">${count} Kegiatan</span></td>
+                </tr>
+              `;
+            }).join("")
+          : `<tr><td colspan="6" style="text-align:center;color:#64748b;">Belum ada siswa binaan yang ditugaskan.</td></tr>`;
+      } else {
+        siswaDiv.classList.remove("hidden");
+        const wali = appData.users.find(u => u.id === currentUser.waliId);
+        const myJurnal = appData.jurnals.filter(j => j.siswaId === currentUser.id);
+
+        statsGrid.innerHTML = `
+          <div class="stat-card">
+            <div class="stat-info"><span>Total Catatan Pendampingan</span><strong>${myJurnal.length}</strong></div>
+            <div class="stat-icon" style="background:#dbeafe;color:#1e40af;">&#128221;</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info"><span>Kelas Anda</span><strong>${currentUser.kelas || "-"}</strong></div>
+            <div class="stat-icon" style="background:#fef3c7;color:#92400e;">&#127891;</div>
+          </div>
+        `;
+
+        document.getElementById("siswaWaliProfileCard").innerHTML = wali
+          ? `
+            <p><strong>Nama Guru Wali:</strong> ${wali.name}</p>
+            <p><strong>NIP / Identitas:</strong> ${wali.username}</p>
+            <p><strong>Keterangan:</strong> ${wali.jabatan || "Guru Wali Pendamping"}</p>
+            <p><strong>NISN Anda:</strong> ${currentUser.nisn || "-"} &bull; <strong>Username:</strong> ${currentUser.username}</p>
+          `
+          : `<p style="color:#64748b;">Guru wali belum ditetapkan oleh Administrator.</p>`;
+      }
+    }
+
+    function renderAdminTables() {
+      const gurus = appData.users.filter(u => u.role === "guru");
+      const siswas = appData.users.filter(u => u.role === "siswa");
+
+      document.getElementById("adminGuruTableBody").innerHTML = gurus.map((g, i) => {
+        const jmlBinaan = siswas.filter(s => s.waliId === g.id).length;
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${g.name}</strong></td>
+            <td>${g.username}</td>
+            <td>${g.jabatan || "-"}</td>
+            <td><span class="badge badge-blue">${jmlBinaan} Siswa</span></td>
+            <td class="action-cell">
+              <button type="button" class="btn btn-outline btn-xs" onclick="openUserModal('guru', '${g.id}')">Edit</button>
+              <button type="button" class="btn btn-danger btn-xs" onclick="deleteUser('${g.id}')">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("adminSiswaTableBody").innerHTML = siswas.map((s, i) => {
+        const wali = gurus.find(g => g.id === s.waliId);
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${s.name}</strong></td>
+            <td><span class="badge badge-cyan">${s.username}</span></td>
+            <td>${s.nisn || "-"}</td>
+            <td>${s.kelas || "-"}</td>
+            <td>${wali ? wali.name : "<em>Belum diatur</em>"}</td>
+            <td class="action-cell">
+              <button type="button" class="btn btn-outline btn-xs" onclick="openUserModal('siswa', '${s.id}')">Edit</button>
+              <button type="button" class="btn btn-danger btn-xs" onclick="deleteUser('${s.id}')">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    /* ========================================================================
+       MODAL TAMBAH / EDIT GURU WALI & SISWA
+       ======================================================================== */
+    function openUserModal(role, userId = null) {
+      document.getElementById("editUserRole").value = role;
+      document.getElementById("editUserId").value = userId || "";
+
+      const guruFields = document.getElementById("modalGuruFields");
+      const siswaFields = document.getElementById("modalSiswaFields");
+      const unameLabel = document.getElementById("modalUsernameLabel");
+
+      if (role === "guru") {
+        document.getElementById("userModalTitle").textContent = userId ? "Edit Data Guru Wali" : "Tambah Guru Wali Baru";
+        unameLabel.textContent = "NIP / Username Login";
+        guruFields.classList.remove("hidden");
+        siswaFields.classList.add("hidden");
+      } else {
+        document.getElementById("userModalTitle").textContent = userId ? "Edit Data Siswa" : "Tambah Siswa Baru";
+        unameLabel.textContent = "Username Login (Contoh: @namasiswa)";
+        guruFields.classList.add("hidden");
+        siswaFields.classList.remove("hidden");
+
+        const gurus = appData.users.filter(u => u.role === "guru");
+        document.getElementById("modalWaliId").innerHTML = gurus
+          .map(g => `<option value="${g.id}">${g.name}</option>`)
+          .join("");
+      }
+
+      if (userId) {
+        const u = appData.users.find(x => x.id === userId);
+        document.getElementById("modalFullName").value = u.name;
+        document.getElementById("modalUsername").value = u.username;
+        document.getElementById("modalPassword").value = u.password;
+        if (role === "guru") {
+          document.getElementById("modalJabatan").value = u.jabatan || "";
+        } else {
+          document.getElementById("modalNisn").value = u.nisn || "";
+          document.getElementById("modalKelas").value = u.kelas || "";
+          document.getElementById("modalWaliId").value = u.waliId || "";
+        }
+      } else {
+        document.getElementById("userForm").reset();
+        document.getElementById("editUserRole").value = role;
+        document.getElementById("editUserId").value = "";
+        document.getElementById("modalPassword").value = "123";
+      }
+
+      document.getElementById("userModal").classList.remove("hidden");
+    }
+
+    function closeUserModal() {
+      document.getElementById("userModal").classList.add("hidden");
+    }
+
+    function handleSaveUser(event) {
+      event.preventDefault();
+      const role = document.getElementById("editUserRole").value;
+      const userId = document.getElementById("editUserId").value;
+      const name = document.getElementById("modalFullName").value.trim();
+      let username = document.getElementById("modalUsername").value.trim();
+      const password = document.getElementById("modalPassword").value.trim();
+
+      if (role === "siswa" && !username.startsWith("@")) {
+        username = "@" + username.replace(/\s+/g, "").toLowerCase();
+      }
+
+      const duplicate = appData.users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.id !== userId);
+      if (duplicate) {
+        showToast("Username sudah digunakan akun lain!");
+        return;
+      }
+
+      if (userId) {
+        const idx = appData.users.findIndex(u => u.id === userId);
+        appData.users[idx].name = name;
+        appData.users[idx].username = username;
+        appData.users[idx].password = password;
+        if (role === "guru") {
+          appData.users[idx].jabatan = document.getElementById("modalJabatan").value.trim();
+        } else {
+          appData.users[idx].nisn = document.getElementById("modalNisn").value.trim();
+          appData.users[idx].kelas = document.getElementById("modalKelas").value.trim();
+          appData.users[idx].waliId = document.getElementById("modalWaliId").value;
+        }
+        showToast("Data pengguna berhasil diperbarui.");
+      } else {
+        const newUser = {
+          id: `${role}-${Date.now()}`,
+          role,
+          name,
+          username,
+          password
+        };
+        if (role === "guru") {
+          newUser.jabatan = document.getElementById("modalJabatan").value.trim();
+        } else {
+          newUser.nisn = document.getElementById("modalNisn").value.trim();
+          newUser.kelas = document.getElementById("modalKelas").value.trim();
+          newUser.waliId = document.getElementById("modalWaliId").value;
+        }
+        appData.users.push(newUser);
+        showToast("Pengguna baru berhasil ditambahkan.");
+      }
+
+      saveAppData();
+      closeUserModal();
+      renderDashboardTab();
+    }
+
+    function deleteUser(userId) {
+      appData.users = appData.users.filter(u => u.id !== userId);
+      saveAppData();
+      renderDashboardTab();
+      showToast("Data pengguna telah dihapus.");
+    }
+
+    /* ========================================================================
+       TAB 2: JURNAL KEGIATAN PERWALIAN (5 BIDANG & 50 SUB-KEGIATAN)
+       ======================================================================== */
+    function populateSubKegiatan() {
+      const bidang = document.getElementById("jurnalBidang").value;
+      const list = BIDANG_KEGIATAN[bidang] || [];
+      const subSel = document.getElementById("jurnalSubKegiatan");
+
+      subSel.innerHTML =
+        list.map(item => `<option value="${item}">${item}</option>`).join("") +
+        `<option value="__LAINNYA__">Lainnya (Isi Sendiri)</option>`;
+
+      toggleCustomKegiatan();
+    }
+
+    function toggleCustomKegiatan() {
+      const val = document.getElementById("jurnalSubKegiatan").value;
+      const wrap = document.getElementById("customKegiatanWrap");
+      const input = document.getElementById("jurnalCustomText");
+      if (val === "__LAINNYA__") {
+        wrap.classList.remove("hidden");
+        input.required = true;
+      } else {
+        wrap.classList.add("hidden");
+        input.required = false;
+      }
+    }
+
+    function renderJurnalTab() {
+      const formCard = document.getElementById("jurnalFormCard");
+      const actionHeader = document.getElementById("jurnalActionHeader");
+
+      if (currentUser.role === "siswa") {
+        formCard.classList.add("hidden");
+        actionHeader.classList.add("hidden");
+      } else {
+        formCard.classList.remove("hidden");
+        actionHeader.classList.remove("hidden");
+
+        const siswaList = currentUser.role === "admin"
+          ? appData.users.filter(u => u.role === "siswa")
+          : appData.users.filter(u => u.role === "siswa" && u.waliId === currentUser.id);
+
+        document.getElementById("jurnalSiswa").innerHTML = siswaList.length
+          ? siswaList.map(s => `<option value="${s.id}">${s.name} (${s.kelas || "-"})</option>`).join("")
+          : `<option value="">-- Tidak ada siswa binaan --</option>`;
+      }
+
+      const visibleJurnals = getFilteredJurnalsByRole();
+      const tbody = document.getElementById("jurnalTableBody");
+
+      tbody.innerHTML = visibleJurnals.length
+        ? visibleJurnals.map((j, idx) => {
+            const siswa = appData.users.find(u => u.id === j.siswaId);
+            const guru = appData.users.find(u => u.id === j.guruId);
+            const badgeClass = j.status === "Sangat Baik" ? "badge-green" : j.status === "Baik / Terkendali" ? "badge-blue" : "badge-amber";
+
+            return `
+              <tr>
+                <td>${idx + 1}</td>
+                <td>${j.tanggal}</td>
+                <td><strong>${siswa ? siswa.name : "-"}</strong></td>
+                <td>${guru ? guru.name : "-"}</td>
+                <td><span class="badge badge-purple">${j.bidang}</span></td>
+                <td>${j.subKegiatan}</td>
+                <td>${j.catatan}</td>
+                <td><span class="badge ${badgeClass}">${j.status}</span></td>
+                ${currentUser.role !== "siswa" ? `
+                  <td class="action-cell">
+                    <button type="button" class="btn btn-danger btn-xs" onclick="deleteJurnal('${j.id}')">Hapus</button>
+                  </td>
+                ` : ""}
+              </tr>
+            `;
+          }).join("")
+        : `<tr><td colspan="9" style="text-align:center;color:#64748b;">Belum ada catatan jurnal perwalian.</td></tr>`;
+    }
+
+    function handleSaveJurnal(event) {
+      event.preventDefault();
+      const siswaId = document.getElementById("jurnalSiswa").value;
+      if (!siswaId) {
+        showToast("Pilih siswa binaan terlebih dahulu.");
+        return;
+      }
+
+      const siswaObj = appData.users.find(u => u.id === siswaId);
+      const guruId = currentUser.role === "guru" ? currentUser.id : (siswaObj?.waliId || currentUser.id);
+      const subVal = document.getElementById("jurnalSubKegiatan").value;
+      const finalSub = subVal === "__LAINNYA__"
+        ? document.getElementById("jurnalCustomText").value.trim()
+        : subVal;
+
+      const newEntry = {
+        id: `jrn-${Date.now()}`,
+        tanggal: document.getElementById("jurnalTanggal").value,
+        siswaId,
+        guruId,
+        bidang: document.getElementById("jurnalBidang").value,
+        subKegiatan: finalSub,
+        catatan: document.getElementById("jurnalCatatan").value.trim(),
+        status: document.getElementById("jurnalStatus").value
+      };
+
+      appData.jurnals.unshift(newEntry);
+      saveAppData();
+      document.getElementById("jurnalCatatan").value = "";
+      document.getElementById("jurnalCustomText").value = "";
+      renderJurnalTab();
+      showToast("Jurnal kegiatan perwalian berhasil disimpan.");
+    }
+
+    function deleteJurnal(id) {
+      appData.jurnals = appData.jurnals.filter(j => j.id !== id);
+      saveAppData();
+      renderJurnalTab();
+      showToast("Catatan jurnal dihapus.");
+    }
+
+    function getFilteredJurnalsByRole() {
+      if (currentUser.role === "admin") {
+        const filterGuru = document.getElementById("adminRekapGuruFilter")?.value || "ALL";
+        if (activeTab === "rekap" && filterGuru !== "ALL") {
+          return appData.jurnals.filter(j => j.guruId === filterGuru);
+        }
+        return appData.jurnals;
+      }
+      if (currentUser.role === "guru") return appData.jurnals.filter(j => j.guruId === currentUser.id);
+      return appData.jurnals.filter(j => j.siswaId === currentUser.id);
+    }
+
+    /* ========================================================================
+       TAB 3: RIWAYAT PERKEMBANGAN SISWA
+       ======================================================================== */
+    function renderRiwayatTab() {
+      const filterSelect = document.getElementById("riwayatFilterSiswa");
+      const allSiswa = appData.users.filter(u => u.role === "siswa");
+
+      if (currentUser.role === "siswa") {
+        filterSelect.innerHTML = `<option value="${currentUser.id}">${currentUser.name}</option>`;
+        filterSelect.disabled = true;
+      } else {
+        filterSelect.disabled = false;
+        const allowedSiswa = currentUser.role === "admin"
+          ? allSiswa
+          : allSiswa.filter(s => s.waliId === currentUser.id);
+
+        const prevVal = filterSelect.value;
+        filterSelect.innerHTML = allowedSiswa
+          .map(s => `<option value="${s.id}">${s.name} (${s.kelas || "-"})</option>`)
+          .join("");
+        if (prevVal && allowedSiswa.some(s => s.id === prevVal)) {
+          filterSelect.value = prevVal;
+        }
+      }
+
+      const selectedSiswaId = filterSelect.value;
+      const siswa = allSiswa.find(s => s.id === selectedSiswaId);
+      const records = appData.jurnals.filter(j => j.siswaId === selectedSiswaId);
+
+      document.getElementById("riwayatSummaryBox").innerHTML = siswa
+        ? `<div style="background:#f8fafc;padding:8px 11px;border-radius:8px;border:1px solid #e2e8f0;font-size:0.76rem;">
+            <strong>${siswa.name}</strong> &bull; NISN: ${siswa.nisn || "-"} &bull; Kelas: ${siswa.kelas || "-"} &bull; Total Riwayat: <strong>${records.length} Sesi</strong>
+           </div>`
+        : "";
+
+      document.getElementById("riwayatTableBody").innerHTML = records.length
+        ? records.map(r => {
+            const badgeClass = r.status === "Sangat Baik" ? "badge-green" : r.status === "Baik / Terkendali" ? "badge-blue" : "badge-amber";
+            return `
+              <tr>
+                <td>${r.tanggal}</td>
+                <td><span class="badge badge-purple">${r.bidang}</span></td>
+                <td>${r.subKegiatan}</td>
+                <td>${r.catatan}</td>
+                <td><span class="badge ${badgeClass}">${r.status}</span></td>
+              </tr>
+            `;
+          }).join("")
+        : `<tr><td colspan="5" style="text-align:center;color:#64748b;">Belum ada riwayat perkembangan untuk siswa terpilih.</td></tr>`;
+    }
+
+    /* ========================================================================
+       TAB 4: PORTAL KOMUNIKASI / INFORMASI WALI
+       ======================================================================== */
+    function renderKomunikasiTab() {
+      const targetSel = document.getElementById("komunikasiTargetSelect");
+      if (currentUser.role === "siswa") {
+        const wali = appData.users.find(u => u.id === currentUser.waliId);
+        targetSel.innerHTML = wali
+          ? `<option value="${wali.name}">Kepada: ${wali.name}</option>`
+          : `<option value="Administrator">Kepada: Administrator</option>`;
+      } else if (currentUser.role === "guru") {
+        const mySiswa = appData.users.filter(u => u.role === "siswa" && u.waliId === currentUser.id);
+        targetSel.innerHTML =
+          `<option value="Semua Siswa Binaan">Semua Siswa Binaan</option>` +
+          mySiswa.map(s => `<option value="${s.name}">${s.name}</option>`).join("");
+      } else {
+        targetSel.innerHTML =
+          `<option value="Seluruh Guru Wali & Siswa">Seluruh Guru Wali &amp; Siswa</option>` +
+          `<option value="Seluruh Guru Wali">Seluruh Guru Wali</option>`;
+      }
+
+      const listEl = document.getElementById("komunikasiList");
+      listEl.innerHTML = appData.pesan.map(p => `
+        <div class="chat-item ${p.senderRole !== 'siswa' ? 'from-guru' : ''}">
+          <div class="chat-meta">
+            <span>${p.senderName} &rarr; ${p.targetLabel}</span>
+            <span>${p.waktu}</span>
+          </div>
+          <div class="chat-body">${p.isi}</div>
+        </div>
+      `).join("");
+      listEl.scrollTop = listEl.scrollHeight;
+    }
+
+    function handleSendPesan(event) {
+      event.preventDefault();
+      const input = document.getElementById("komunikasiInputText");
+      const target = document.getElementById("komunikasiTargetSelect").value;
+      const now = new Date();
+      const waktuStr = now.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) +
+        ", " + now.toTimeString().slice(0, 5);
+
+      appData.pesan.push({
+        id: `msg-${Date.now()}`,
+        senderName: currentUser.name,
+        senderRole: currentUser.role,
+        targetLabel: target,
+        waktu: waktuStr,
+        isi: input.value.trim()
+      });
+
+      saveAppData();
+      input.value = "";
+      renderKomunikasiTab();
+      showToast("Informasi / pesan berhasil dikirim.");
+    }
+
+    /* ========================================================================
+       TAB 5: REKAPITULASI & LAPORAN (EKSPOR EKSKLUSIF ADMINISTRATOR)
+       ======================================================================== */
+    function renderRekapTab() {
+      const rows = getFilteredJurnalsByRole();
+      const tbody = document.getElementById("rekapTableBody");
+
+      tbody.innerHTML = rows.length
+        ? rows.map((j, idx) => {
+            const siswa = appData.users.find(u => u.id === j.siswaId);
+            const guru = appData.users.find(u => u.id === j.guruId);
+            return `
+              <tr>
+                <td>${idx + 1}</td>
+                <td>${j.tanggal}</td>
+                <td><strong>${siswa ? siswa.name : "-"}</strong></td>
+                <td>${siswa ? siswa.kelas : "-"}</td>
+                <td>${guru ? guru.name : "-"}</td>
+                <td>${j.bidang}</td>
+                <td>${j.subKegiatan}</td>
+                <td>${j.catatan}</td>
+                <td>${j.status}</td>
+              </tr>
+            `;
+          }).join("")
+        : `<tr><td colspan="9" style="text-align:center;color:#64748b;">Tidak ada data rekapitulasi.</td></tr>`;
+    }
+
+    function printAdminPDF() {
+      if (currentUser.role !== "admin") return;
+      const rows = getFilteredJurnalsByRole();
+      const filterGuruId = document.getElementById("adminRekapGuruFilter")?.value || "ALL";
+      const guruObj = filterGuruId !== "ALL" ? appData.users.find(u => u.id === filterGuruId) : null;
+
+      document.getElementById("printMetaInfo").textContent =
+        `Filter Guru Wali: ${guruObj ? guruObj.name : "Semua Guru Wali"} | Dicetak oleh: ${currentUser.name} | Tanggal: ${new Date().toLocaleDateString("id-ID")} | Total: ${rows.length} Kegiatan`;
+
+      document.getElementById("printSignDate").textContent = `Tanggal Cetak: ${new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}`;
+      document.getElementById("printSignName").textContent = currentUser.name;
+
+      document.getElementById("printTableBody").innerHTML = rows.map((j, idx) => {
+        const siswa = appData.users.find(u => u.id === j.siswaId);
+        const guru = appData.users.find(u => u.id === j.guruId);
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${j.tanggal}</td>
+            <td>${siswa ? siswa.name : "-"}</td>
+            <td>${siswa ? siswa.kelas : "-"}</td>
+            <td>${guru ? guru.name : "-"}</td>
+            <td>${j.bidang}</td>
+            <td>${j.subKegiatan}</td>
+            <td>${j.catatan}</td>
+            <td>${j.status}</td>
+          </tr>
+        `;
+      }).join("");
+
+      window.print();
+    }
+
+    function exportAdminExcel() {
+      if (currentUser.role !== "admin") return;
+      const rows = getFilteredJurnalsByRole();
+      let tableHTML = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
+        <head><meta charset="UTF-8"></head>
+        <body>
+          <h3>SISTEM INFORMASI GURU WALI (SIGW) - REKAPITULASI PERWALIAN</h3>
+          <table border="1">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Tanggal</th>
+                <th>Nama Siswa</th>
+                <th>Kelas</th>
+                <th>Guru Wali</th>
+                <th>Bidang Pendampingan</th>
+                <th>Sub-Kegiatan</th>
+                <th>Catatan</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+      `;
+
+      rows.forEach((j, idx) => {
+        const siswa = appData.users.find(u => u.id === j.siswaId);
+        const guru = appData.users.find(u => u.id === j.guruId);
+        tableHTML += `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${j.tanggal}</td>
+            <td>${siswa ? siswa.name : "-"}</td>
+            <td>${siswa ? siswa.kelas : "-"}</td>
+            <td>${guru ? guru.name : "-"}</td>
+            <td>${j.bidang}</td>
+            <td>${j.subKegiatan}</td>
+            <td>${j.catatan}</td>
+            <td>${j.status}</td>
+          </tr>
+        `;
+      });
+
+      tableHTML += `</tbody></table></body></html>`;
+
+      const blob = new Blob([tableHTML], { type: "application/vnd.ms-excel" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Rekap_Perwalian_SIGW_${new Date().toISOString().slice(0, 10)}.xls`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("File Excel (.xls) berhasil diunduh.");
+    }
+
+    function exportBackupJSON() {
+      if (currentUser.role !== "admin") return;
+      const backupPayload = {
+        app: "SIGW",
+        version: "5.0-multitab",
+        exportedAt: new Date().toISOString(),
+        data: appData
+      };
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Backup_SIGW_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("File Backup JSON berhasil diunduh.");
+    }
+
+    function importBackupJSON(event) {
+      if (currentUser.role !== "admin") return;
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const candidate = parsed && parsed.data ? parsed.data : parsed;
+          if (!candidate || !Array.isArray(candidate.users)) {
+            showToast("Format file JSON tidak valid.");
+            return;
+          }
+          mergeCloudStateIntoApp(candidate);
+          saveAppData(true);
+          showToast("Data berhasil dipulihkan dari Backup JSON.");
+        } catch (err) {
+          showToast("Gagal membaca file JSON.");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* ========================================================================
+       MODAL GANTI PASSWORD
+       ======================================================================== */
+    function openChangePasswordModal() {
+      toggleMobileSidebar(false);
+      document.getElementById("oldPassInput").value = "";
+      document.getElementById("newPassInput").value = "";
+      document.getElementById("confirmPassInput").value = "";
+      document.getElementById("passwordModal").classList.remove("hidden");
+    }
+
+    function closeChangePasswordModal() {
+      document.getElementById("passwordModal").classList.add("hidden");
+    }
+
+    function handleUpdatePassword(event) {
+      event.preventDefault();
+      const oldP = document.getElementById("oldPassInput").value;
+      const newP = document.getElementById("newPassInput").value;
+      const confP = document.getElementById("confirmPassInput").value;
+
+      if (oldP !== currentUser.password) {
+        showToast("Kata sandi lama tidak sesuai!");
+        return;
+      }
+      if (newP !== confP) {
+        showToast("Konfirmasi kata sandi baru tidak cocok!");
+        return;
+      }
+
+      const idx = appData.users.findIndex(u => u.id === currentUser.id);
+      if (idx !== -1) {
+        appData.users[idx].password = newP;
+        currentUser.password = newP;
+        saveAppData();
+      }
+
+      closeChangePasswordModal();
+      showToast("Password berhasil diperbarui.");
+    }
+
+    /* ========================================================================
+       INISIALISASI SAAT HALAMAN DIMUAT
+       ======================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      renderAllLogos();
+      updateCloudStatusIndicators();
+      loadFromCloud(false);
+    });
+  </script>
+</body>
+</html>
